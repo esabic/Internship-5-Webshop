@@ -6,8 +6,8 @@
         public string Name { get; init; }
         public string Surname { get; init; }
 
-        public Customer(string name, string surname) 
-        { 
+        public Customer(string name, string surname)
+        {
             Name = name;
             Surname = surname;
         }
