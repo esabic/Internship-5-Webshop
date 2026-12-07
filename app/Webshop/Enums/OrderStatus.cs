@@ -1,0 +1,1 @@
+﻿ internal enum OrderStatus { InProgres, Shipped, Delivered, Cancelled  }
