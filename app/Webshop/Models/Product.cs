@@ -1,4 +1,6 @@
-﻿namespace Webshop.Models
+﻿using Webshop.Enums;
+
+namespace Webshop.Models
 {
     internal class Product
     {

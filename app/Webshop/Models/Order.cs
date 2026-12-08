@@ -1,4 +1,6 @@
-﻿namespace Webshop.Models
+﻿using Webshop.Enums;
+
+namespace Webshop.Models
 {
     internal class Order
     {
@@ -15,10 +17,17 @@
             DateOfOrder = dateOfOrder;
             Status = status;
         }
-       
-        public void AddItem(OrderItem item)
+
+        public bool AddItem(Product product, int quantity)
         {
-            Items.Add(item);
+            if (!product.DecrementStockQuantity(quantity))
+            {
+                return false;
+            }
+
+            Items.Add(new OrderItem(product, quantity));
+            return true;
+
         }
 
         public bool ChangeOrderStatus(OrderStatus status)
@@ -27,21 +36,18 @@
             {
                 return false;
             }
+
             if (status == OrderStatus.Cancelled)
             {
-                foreach(var item in Items)
+                foreach (var item in Items)
                 {
                     item.Product.IncrementStockQuantity(item.Quantity);
                 }
-
-              
             }
+
             Status = status;
             return true;
-
         }
-
-
 
     }
 }
