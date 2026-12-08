@@ -1,4 +1,5 @@
 ﻿using Webshop.Data;
+using Webshop.Menus;
 
 namespace Webshop
 {
@@ -9,6 +10,7 @@ namespace Webshop
             var store = new DataStore();
             new SeedData(store).Fill();
 
+            new MainMenu(store).Run("\n\nClosing the application........\n\n", "MAIN MENU");
         }
     }
 }
