@@ -9,7 +9,7 @@ namespace Webshop.Menus
         {
             _dataStore = dataStore;
 
-            AddOption("Products", ()=> new ProductMenu(dataStore).Run("\nReturn to main menu........", "\nPRODUCT MENU"));
+            AddOption("Products", ()=> new ProductMenu(dataStore).Run("\nReturning to main menu........", "\nPRODUCT MENU"));
             AddOption("Orders", () => new OrderMenu(dataStore).Run("\nReturning to main menu........", "\nORDER MENU"));
             AddOption("Exit", () => { });
         }

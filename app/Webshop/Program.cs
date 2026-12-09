@@ -1,5 +1,6 @@
 ﻿using Webshop.Data;
 using Webshop.Menus;
+using Webshop.Features;
 
 namespace Webshop
 {

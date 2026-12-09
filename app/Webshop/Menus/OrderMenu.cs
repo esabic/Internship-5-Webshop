@@ -1,23 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Webshop.Data;
+﻿using Webshop.Data;
+using Webshop.Features;
 
 namespace Webshop.Menus
 {
     internal class OrderMenu:BaseMenu
     {
-        private readonly DataStore _dataStore;
         public OrderMenu(DataStore datastore)
         {
-            _dataStore = datastore;
+            var order = new OrderManager(datastore);
 
-            AddOption("Show all orders", ()=>{ });
+            AddOption("Show all orders", ()=> order.PrintAllOrders());
             AddOption("New order", () => { });
             AddOption("Change order status", () => { });
-            AddOption("Returning to previous menu", () => { });
+            AddOption("Return to previous menu", () => { });
         }
 
     }
