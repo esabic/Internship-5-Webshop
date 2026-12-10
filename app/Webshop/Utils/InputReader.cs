@@ -19,6 +19,39 @@
             
         }
 
+        public static string ReadString(string prompt)
+        {
+            while (true)
+            {
+                Console.Write($"\n{prompt}");
+
+                var inputValue= Console.ReadLine()?.Trim();
+
+                if(!string.IsNullOrWhiteSpace(inputValue) && inputValue.All(char.IsLetterOrDigit))
+                {
+                    return inputValue;
+                }
+
+                Console.WriteLine($"\nInvalid input! Input cannot be empty and must contain only letters and numbers (no special characters).\n");
+            }
+
+        }
+
+        public static decimal ReadDecimal(string prompt)
+        {
+            while (true)
+            {
+                Console.Write($"\n{prompt}");
+
+                if (decimal.TryParse(Console.ReadLine(), out decimal value))
+                {
+                    return value;
+                }
+
+                Console.WriteLine($"\nInvalid input! You need to write a number.\n");
+            }
+
+        }
         public static Guid? ReadId(string prompt, string abortQuestion)
         {
             while(true)

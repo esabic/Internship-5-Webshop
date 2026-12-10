@@ -10,7 +10,7 @@ namespace Webshop.Menus
             var product = new ProductManager(dataStore);
 
             AddOption("Show all products", () => product.PrintAllProducts());
-            AddOption("Add new product", () => { });
+            AddOption("Add new product", () => product.AddProduct());
             AddOption("Search product", () => { });
             AddOption("Return to previous menu", () => { });
         }
