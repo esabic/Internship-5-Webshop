@@ -2,7 +2,6 @@
 using Webshop.Data;
 using Webshop.Enums;
 using Webshop.Utils;
-using System.Threading.Channels;
 
 namespace Webshop.Features
 {
@@ -11,6 +10,7 @@ namespace Webshop.Features
         private List<Product> _products = dataStore.Products;
 
         private const int MAX_PRODUCTS = 500;
+        private const decimal MAX_PRICE = 10000M;
         public void PrintAllProducts()
         {
             Console.WriteLine();
@@ -26,7 +26,7 @@ namespace Webshop.Features
             string productName = InputReader.ReadString("Write name of the product: ");
             Console.WriteLine();
             ProductCategory category = ChooseCategory();
-            decimal price = InputReader.ReadDecimal($"Write the price of the product: ");
+            decimal price = InputReader.ReadDecimal($"Write the price of the product: ", 0M, MAX_PRICE);
             int stockQuantity = InputReader.ReadInt($"Write stock quantity of the product in range (1-{MAX_PRODUCTS}): ", 1, MAX_PRODUCTS);
 
             if(!InputReader.QuestionYesNo("Do you want to add new product"))

@@ -37,18 +37,18 @@
 
         }
 
-        public static decimal ReadDecimal(string prompt)
+        public static decimal ReadDecimal(string prompt, decimal min, decimal max)
         {
             while (true)
             {
                 Console.Write($"\n{prompt}");
 
-                if (decimal.TryParse(Console.ReadLine(), out decimal value))
+                if (decimal.TryParse(Console.ReadLine(), out decimal value)&&value>min&&value<max)
                 {
                     return value;
                 }
 
-                Console.WriteLine($"\nInvalid input! You need to write a number.\n");
+                Console.WriteLine($"\nInvalid input! You need to write a number in range ({min}-{max}).\n");
             }
 
         }
@@ -56,7 +56,7 @@
         {
             while(true)
             {
-                Console.Write($"\n{prompt}: ");
+                Console.Write($"\n{prompt} ");
 
                 if(Guid.TryParse( Console.ReadLine(), out Guid value) )
                 {

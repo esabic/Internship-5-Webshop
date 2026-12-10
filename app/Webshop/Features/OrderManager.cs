@@ -2,12 +2,15 @@
 using Webshop.Models;
 using Webshop.Utils;
 using Webshop.Enums;
+using System.Runtime.InteropServices;
 
 namespace Webshop.Features
 {
     internal class OrderManager(DataStore dataStore)
     {
         private List<Order> _orders = dataStore.Orders;
+
+        private const int MAX_PRODUCTS_PER_ORDER = 500;
         public void PrintAllOrders()
         {
             Console.WriteLine();
@@ -18,6 +21,92 @@ namespace Webshop.Features
             }
         }
 
+        public void AddNewOrder()
+        {
+            Customer customer = ChooseCustomer();
+
+            var order = new Order(customer, DateOnly.FromDateTime(DateTime.Now));
+
+            while (true)
+            {
+                var product = ChooseProduct();
+
+                if (product != null)
+                {
+
+                    var quantity = InputReader.ReadInt($"Write quantity: ", 1, MAX_PRODUCTS_PER_ORDER);
+
+                    if (order.AddItem(product, quantity))
+                    {
+                        Console.WriteLine("Item added.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Requested quantity exceeds available stock.");
+                    }
+                }
+                if (!InputReader.QuestionYesNo("Add another item"))
+                {
+                    break;
+                }
+            }
+
+                if (order.Items.Count == 0)
+                {
+                    Console.WriteLine("Order has no items and was not saved.");
+
+                    return;
+                }
+
+                if(InputReader.QuestionYesNo("Confirm order"))
+                {
+                    _orders.Add(order);
+                    Console.WriteLine("Order saved.");
+                }
+                else
+                {
+                    order.ChangeOrderStatus(OrderStatus.Cancelled);
+                    Console.WriteLine("Order discarded.");
+                }
+                
+        }
+
+        
+
+        private Customer ChooseCustomer()
+        {
+            List<Customer> customers = dataStore.Customers;
+
+            for(int i =0; i<customers.Count; i++)
+            {
+                Console.WriteLine($"{i+1} - {customers[i].FullName}");
+            }
+
+            var option = InputReader.ReadInt("Choose customer: ", 1, customers.Count);
+
+            return customers[option-1];
+
+        }
+
+        private Product? ChooseProduct()
+        {
+            
+            new ProductManager(dataStore).PrintAllProducts();
+
+            Guid? id = InputReader.ReadId("Write id of the product: ", "Do you want to cancel");
+
+            if (id == null)
+            {
+                return null;
+            }
+            var product = dataStore.Products.FirstOrDefault(p => p.Id==id);
+            if(product==null)
+            {
+                Console.WriteLine("There is no product with that id!");
+            }
+
+            return product;
+        }
         public void ChangeStatus()
         {
             if (_orders.Count == 0)
@@ -59,11 +148,12 @@ namespace Webshop.Features
 
             if (!InputReader.QuestionYesNo($"Do you want to change order status to {status}"))
             {
+                Console.WriteLine("Order status change cancelled!");
                 return;
             }
 
             order.ChangeOrderStatus(status);
-            Console.WriteLine("Status changed!\n");
+            Console.WriteLine("Status changed successfully!\n");
 
         }
 
