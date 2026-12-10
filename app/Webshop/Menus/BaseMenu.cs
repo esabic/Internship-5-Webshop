@@ -8,10 +8,12 @@ namespace Webshop.Menus
 
         protected void AddOption(string label, Action action) => _options.Add((label, action));
       
-        public void Run(string exit_message, string menuName)
+        public void Run(string exitMessage, string menuName, bool pauseAfterAction = true)
         {
             while(true)
             {
+                Console.Clear();
+
                 Console.WriteLine(menuName);
                 Console.WriteLine();
 
@@ -25,11 +27,17 @@ namespace Webshop.Menus
 
                 if( chosen == _options.Count )
                 {
-                    Console.WriteLine($"{exit_message}\n\n");
+                    Console.WriteLine($"{exitMessage}\n\n");
                     return;
                 }
 
                 _options[chosen - 1].action();
+
+                if(pauseAfterAction)
+                {
+                    Console.WriteLine("\nPress any key to continue...");
+                    Console.ReadKey(true);
+                }
             }
         }
     }

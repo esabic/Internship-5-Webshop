@@ -11,7 +11,7 @@ namespace Webshop.Menus
 
             AddOption("Show all orders", ()=> order.PrintAllOrders());
             AddOption("New order", () => { });
-            AddOption("Change order status", () => { });
+            AddOption("Change order status", () => order.ChangeStatus());
             AddOption("Return to previous menu", () => { });
         }
 

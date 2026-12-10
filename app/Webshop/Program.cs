@@ -11,7 +11,7 @@ namespace Webshop
             var store = new DataStore();
             new SeedData(store).Fill();
 
-            new MainMenu(store).Run("\n\nClosing the application........\n\n", "MAIN MENU");
+            new MainMenu(store).Run("\n\nClosing the application........\n\n", "MAIN MENU", pauseAfterAction:false);
         }
     }
 }
