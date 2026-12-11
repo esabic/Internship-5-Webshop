@@ -27,7 +27,7 @@
 
                 var inputValue= Console.ReadLine()?.Trim();
 
-                if(!string.IsNullOrWhiteSpace(inputValue) && inputValue.All(char.IsLetterOrDigit))
+                if(!string.IsNullOrWhiteSpace(inputValue) && inputValue.All(c=>char.IsLetterOrDigit(c) || c==' '))
                 {
                     return inputValue;
                 }

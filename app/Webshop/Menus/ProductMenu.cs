@@ -11,7 +11,7 @@ namespace Webshop.Menus
 
             AddOption("Show all products", () => product.PrintAllProducts());
             AddOption("Add new product", () => product.AddProduct());
-            AddOption("Search product", () => { });
+            AddOption("Search product", () => product.FindProduct());
             AddOption("Return to previous menu", () => { });
         }
     }

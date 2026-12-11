@@ -11,15 +11,7 @@ namespace Webshop.Features
 
         private const int MAX_PRODUCTS = 500;
         private const decimal MAX_PRICE = 10000M;
-        public void PrintAllProducts()
-        {
-            Console.WriteLine();
-
-            foreach (var product in _products)
-            {
-                Console.WriteLine($"[{product.Id}] {product.Name} | {product.Category} | {product.Price} | in stock: {product.StockQuantity}");
-            }
-        }
+        public void PrintAllProducts() => PrintProducts(_products);
 
         public void AddProduct()
         {
@@ -52,5 +44,49 @@ namespace Webshop.Features
 
             return category[option - 1];
         }
+
+        public void FindProduct()
+        {
+            Console.WriteLine("\n1 - Search by name");
+            Console.WriteLine("2 - Search by category");
+
+            int option = InputReader.ReadInt("Choose an option (1-2): ", 1, 2);
+
+            List<Product> results;
+
+            if(option == 1)
+            {
+                string term = InputReader.ReadString("Write name of the product: ");
+
+                results = Finder.ByName(_products, term);
+            }
+
+            else
+            {
+                ProductCategory category = ChooseCategory();
+
+                results = Finder.ByCategory(_products, category);
+            }
+
+            PrintProducts(results);
+        }
+
+        private void PrintProducts(List<Product> products)
+        {
+            Console.WriteLine();
+
+            if(products.Count == 0)
+            {
+                Console.WriteLine("No products found.");
+                return;
+            }
+
+            foreach (var product in products)
+            {
+                Console.WriteLine($"[{product.Id}] {product.Name} | {product.Category} | {product.Price} EUR | in stock: {product.StockQuantity}");
+            }
+        }
+
+        
     }
 }
