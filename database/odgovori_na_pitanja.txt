@@ -1,0 +1,30 @@
+Što je indeks i kako ubrzava upit? Navedite dva stupca u svojoj bazi na koja biste stavili indeks i objasnite zašto baš na njih.
+Indeks je struktura (najčešće B-tree) u kojoj su vrijednosti stupca sortirane, pa baza ne mora čitati tablicu red po red, nego kroz stablo brzo pronađe tražene retke.
+Stavila bi indeks na Product_order.product_id i Orders.buy_date. product_id se koristi u JOIN-ovima i za brojanje prodaja po proizvodu, a buy_date za filtriranje narudžbi po datumu. Za razliku od primarnog ključa i email stupca (UNIQUE), na njih PostgreSQL ne radi indeks automatski.
+
+
+Objasnite kardinalnost na primjeru iz svoje baze. Na kojem stupcu indeks ima smisla, a na kojem (npr. status narudžbe) često ne pomaže i zašto?
+Kardinalnost je broj različitih vrijednosti u stupcu. Email ima veliku kardinalnost (2000 različitih vrijednosti u 2000 redaka), dok status ima malu (samo 4 vrijednosti).
+Indeks ima smisla na emailu jer jedna vrijednost vraća samo jedan red. Na statusu ne pomaže jer je većina narudžbi Delivered, pa bi indeks vraćao većinu tablice i baza svejedno bira Seq Scan.
+
+
+
+Čemu služi EXPLAIN ANALYZE? Što znači Seq Scan, a što Index Scan u planu izvršavanja i kako po planu vidite da je indeks stvarno pomogao?
+EXPLAIN ANALYZE izvrši upit i prikaže plan izvršavanja, stvarno vrijeme planiranja i izvršavanja te broj redaka.
+Seq Scan znači da baza čita cijelu tablicu red po red, a Index Scan da koristi indeks i čita samo retke koji odgovaraju uvjetu.
+Indeks je pomogao ako se u planu umjesto Seq Scan pojavi Index Scan i ako je Execution Time manji nego prije indeksa.
+
+
+Zašto ne bi dodali indexe na sve stupce, je li bi to ubrzalo rad cijele baze? Što se događa s INSERT i UPDATE operacijama kad tablica ima puno indeksa?
+Ne bi dodali indeks na sve stupce jer usporavaju INSERT i UPDATE operacije, zato što se svaki put kad unosimo ili mijenjamo podatke mora ažurirati i B-stablo svakog indeksa. Indeksi uz to zauzimaju dodatni prostor na disku.
+
+
+Što je transakcija? Navedite konkretan primjer u ovom webshopu gdje je transakcija obavezna.
+Transakcija je skup SQL naredbi koje se izvrše kao jedna cjelina: ili uspiju sve (COMMIT), ili se poništi sve (ROLLBACK).
+Primjer: kreiranje narudžbe. Treba upisati red u Orders, više redaka u Product_order i smanjiti stanje u Product.
+Ako druga stavka nema dovoljno na stanju, bez transakcije bi narudžba i prva stavka ostale spremljene, a stanje bi već bilo smanjeno. S transakcijom se sve poništi.
+
+
+Čemu služe VACUUM i autovacuum i zašto uopće nastaju „mrtvi“ redci u bazi?
+UPDATE i DELETE u PostgreSQL-u ne brišu stari red odmah, nego ga označe kao neaktivan jer ga otvorene transakcije možda još trebaju vidjeti (MVCC). Tako nastaju "mrtvi" redci.
+VACUUM ih čisti i oslobađa prostor, a autovacuum to radi automatski u pozadini.
